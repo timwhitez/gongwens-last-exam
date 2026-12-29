@@ -1,0 +1,27 @@
+# Local environments and build output
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+/build/
+*.log
+*.aux
+*.out
+*.synctex.gz
+*.zip
+*.tar.gz
+
+# Keep new runs and blind assignments outside the repository.
+/runs/
+/private/
+*.jsonl
+!/benchmark/collections/smoke/tasks.jsonl
+!/benchmark/collections/smoke/groups.jsonl
+!/benchmark/collections/dev/tasks.jsonl
+!/benchmark/collections/dev/groups.jsonl
+!/benchmark/collections/release/tasks.jsonl
+!/benchmark/collections/release/groups.jsonl
+receipt.json
+manifest.json

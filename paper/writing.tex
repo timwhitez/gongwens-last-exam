@@ -1,0 +1,44 @@
+
+\paragraph{Targeted retest.}
+In four further contexts we mixed these cases with three randomly selected unchanged cases. We kept the same decision and wording choices for each case. Agreement rose from 8/12 to 12/12 in the revised cases and remained 12/12 on the others. This was a targeted maintenance check after seeing the errors. It cannot estimate out-of-sample accuracy. Substituting the corrected items leaves the aggregate lexical contrast at 27.5 points. Excluding those three cases gives 28.2 points. No initial vote was reassigned to a changed input.
+
+\subsection{Can both writers satisfy all four commissions?}
+We sampled two audit cases per genre with seed 27713. The 12 selected cases cover five of the six authoring blocks. Each writer produced one document per prompt in four fresh contexts of 12 unrelated cases. Profiles were \texttt{gpt-5.6-luna} (L) and \texttt{gpt-6.3-astra} (A). The output budget and sampling internals are not observable. High reasoning effort was requested. We archived all 96 responses. None exactly matches its supplied drafts.
+
+\paragraph{Independent votes on anonymized pairs.}
+Profiles \texttt{gpt-6.1-terra} and \texttt{gpt-6.2-sol} each received both documents, the file, five intended meanings with necessity flags, and two relation descriptions. Each reviewer saw every case once per context across four contexts of 12. Within each case, each writer appeared first twice, and candidate positions were reversed between the two reviewers. Each reviewer independently coded every content unit and relation as correct, missing or incomplete, wrong, or uncertain. In the same response, an outside check assessed unsupported additions, genre and authority. The reader-only protocol described in the appendix is a separate prospective procedure.
+
+A blank response, wrong unit, missed mandatory unit or failed outside check triggers failure. Otherwise an uncertain content unit or outside check triggers deferral. When merging two reviews, \emph{any} disagreement on a unit or the outside check triggers deferral even if overall verdicts agree. Relations serve as a diagnostic in this experiment. Among the 160 individual passes, five have one relation marked as missing. None has a relation marked as wrong or uncertain. Reviewer disagreements on a relation count as unconfirmed. Coverage is the fraction of unit slots accepted by both reviewers. We report confirmed passes and the range obtained by denying or granting all deferred cases.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Measure & L & A\\
+\midrule
+Pass / fail / defer & 29 / 9 / 10 & 46 / 0 / 2\\
+Confirmed pass rate, \% [95\% interval] &60.4 [50.0, 70.8]&95.8 [91.7, 100]\\
+Pass range with deferrals, \% &60.4--81.3&95.8--100\\
+Four confirmed passes &1/12&10/12\\
+Four passes allowing deferrals &5/12&12/12\\
+Four correct pivots &9/12&12/12\\
+Correct pivots &44/48&48/48\\
+Confirmed content units &229/240&240/240\\
+Confirmed relations &86/96&95/96\\
+Confirmed passes with both relations &25/48&45/48\\
+Raw reviewer verdict agreement &40/48&46/48\\
+\bottomrule
+\end{tabular}
+\caption{Free writing on the same 48 files. One item from each of four evidence conditions per case. Pass ranges hold agreed decisions fixed and resolve every deferral as failure or success. They are distinct from the resampling intervals.}
+\label{tab:write}
+\end{table}
+
+\paragraph{The decision is only part of the draft.}
+The paired difference in confirmed pass rates is 35.4 points [25.0, 45.8]. Even resolving every deferral for L and against A leaves a 14.6-point difference on these files. It could reach 39.6 points with the reverse resolution. Removing m2, the only case in the writing sample revised for the targeted retest, leaves 26 versus 42 passes out of 44. These descriptive differences depend heavily on what counts as an unsupported addition. A high coverage score can conceal consequential local errors. In h1 a draft put the artifacts on the correct sides of a room but assigned both walls to audio channel one. In j2 a draft reported seven out of 200 as 3\%, changing a threshold decision.
+
+\paragraph{Where judgment enters.}
+The two judges independently passed 36 and 30 L drafts, and 47 A drafts each. On L, both judges rejected 11 drafts, yet two of those failed for different unit or outside-check labels and were deferred. An exploratory scan found an unsupported 2026 date in 14 L drafts and no A drafts. Two included that year in a meeting date and failed. Among the 12 drafts with only a partially filled signature date, three passed, three failed and six were deferred. Because other errors can coexist, these counts cannot establish what would happen if the date were removed. Revision 2.1 now tells writers to omit signature blocks and issue dates. A substantive date in the body still needs support from the file.
+
+\paragraph{Organization and plain style.}
+The same reviewers compared organization (prioritization, grouping, logical connection and ease of finding the action) and plain style (directness, accuracy, concision and tone). Only 28 of 48 pairs passed on both sides. Within that eligible subset, both reviewers preferred A's organization in 21 pairs and disagreed in seven, counting one tie and one preference as disagreement. For plain style, the counts were 19 and nine. Joint preferences never favored L on either dimension. Across all 48 pairs, L and A averaged 496.6 and 496.4 characters including line breaks, with a mean absolute gap of 43.9 characters. On the 28 eligible pairs, the means were 491.5 and 496.0 characters, with a mean absolute gap of 42.5. The jointly preferred plainer draft was shorter in ten cases and longer in nine. This rules out an invariant preference for brevity on this subset. It does not remove length bias. Selection, visible stylistic clues and shared model lineage all limit the inference.
+\input{swap}

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "GPT",
+    "name": "GPT-6.2 Sol (high)",
+    "access": "closed",
+    "source": "original",
+    "domestic": false
+  },
+  {
+    "id": "Kimi",
+    "name": "Kimi K3.1 Pro",
+    "access": "open",
+    "source": "original",
+    "domestic": true
+  },
+  {
+    "id": "MiniMax",
+    "name": "MiniMax M4",
+    "access": "unknown",
+    "source": "original",
+    "domestic": true
+  },
+  {
+    "id": "Neon",
+    "name": "Gemini 4 Neon",
+    "access": "closed",
+    "source": "extension",
+    "domestic": false
+  },
+  {
+    "id": "Carbon",
+    "name": "Gemini 4 Carbon",
+    "access": "closed",
+    "source": "extension",
+    "domestic": false
+  },
+  {
+    "id": "DS41",
+    "name": "DeepSeek V4.1 Flash",
+    "access": "open",
+    "source": "extension",
+    "domestic": true
+  },
+  {
+    "id": "M3",
+    "name": "MiniMax M3",
+    "access": "open",
+    "source": "extension",
+    "domestic": true
+  },
+  {
+    "id": "M31",
+    "name": "MiniMax M3.1 Flash (max)",
+    "access": "open",
+    "source": "extension",
+    "domestic": true
+  },
+  {
+    "id": "M31High",
+    "name": "MiniMax M3.1 Flash (high)",
+    "access": "open",
+    "source": "extension",
+    "domestic": true
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "F": 0,
+    "P": 119,
+    "U": 1,
+    "access": "closed",
+    "domestic": false,
+    "four": 29,
+    "hi": 1.0,
+    "lo": 0.975,
+    "name": "GPT-6.2 Sol (high)",
+    "rank": 1
+  },
+  {
+    "F": 0,
+    "P": 117,
+    "U": 3,
+    "access": "closed",
+    "domestic": false,
+    "four": 28,
+    "hi": 1.0,
+    "lo": 0.9416666666666667,
+    "name": "Gemini 4 Neon",
+    "rank": 2
+  },
+  {
+    "F": 3,
+    "P": 111,
+    "U": 6,
+    "access": "open",
+    "domestic": true,
+    "four": 23,
+    "hi": 0.9666666666666667,
+    "lo": 0.875,
+    "name": "Kimi K3.1 Pro",
+    "rank": 3
+  },
+  {
+    "F": 3,
+    "P": 108,
+    "U": 9,
+    "access": "unknown",
+    "domestic": true,
+    "four": 21,
+    "hi": 0.95,
+    "lo": 0.8416666666666667,
+    "name": "MiniMax M4",
+    "rank": 4
+  },
+  {
+    "F": 5,
+    "P": 106,
+    "U": 9,
+    "access": "open",
+    "domestic": true,
+    "four": 20,
+    "hi": 0.9416666666666667,
+    "lo": 0.8166666666666667,
+    "name": "DeepSeek V4.1 Flash",
+    "rank": 5
+  },
+  {
+    "F": 5,
+    "P": 105,
+    "U": 10,
+    "access": "closed",
+    "domestic": false,
+    "four": 20,
+    "hi": 0.9416666666666667,
+    "lo": 0.8083333333333333,
+    "name": "Gemini 4 Carbon",
+    "rank": 6
+  },
+  {
+    "F": 16,
+    "P": 84,
+    "U": 20,
+    "access": "open",
+    "domestic": true,
+    "four": 9,
+    "hi": 0.7833333333333333,
+    "lo": 0.6166666666666667,
+    "name": "MiniMax M3.1 Flash (max)",
+    "rank": 7
+  },
+  {
+    "F": 16,
+    "P": 82,
+    "U": 22,
+    "access": "open",
+    "domestic": true,
+    "four": 6,
+    "hi": 0.7583333333333333,
+    "lo": 0.6083333333333333,
+    "name": "MiniMax M3",
+    "rank": 8
+  },
+  {
+    "F": 31,
+    "P": 56,
+    "U": 33,
+    "access": "open",
+    "domestic": true,
+    "four": 3,
+    "hi": 0.5583333333333333,
+    "lo": 0.375,
+    "name": "MiniMax M3.1 Flash (high)",
+    "rank": 9
+  }
+]

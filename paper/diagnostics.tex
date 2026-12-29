@@ -1,0 +1,11 @@
+\section{Follow-up analyses}
+\label{sec:follow}
+\input{replication}
+\subsection{Stress tests on the archived material}
+\paragraph{Position is informative.}
+In 25 of 30 cases, the decisive record is third or fourth. It precedes the nuisance in 26. We tested a scorer that takes one fixed record per file without knowing the location of either edit. For positions one through five, the bigram preferences were 50.0, 50.0, 54.4, 58.8 and 51.3\%. In each of six folds we selected the best position on the other five authoring blocks. All six selected the fourth record, giving 58.8\% across held-out blocks. The full-file score was 55.8\%. Counting bigrams only within records, excluding pairs at their boundaries, left both the full-file and paired scores unchanged. The analysis was motivated by seeing the records. The folds do not remove that selection effect. Deleting the decisive record forces the score back to 50\%, as the remaining records are then identical across decisions. The same concentration in position should be checked before extending the benchmark to new domains.
+
+\paragraph{What if both drafts came from the same file?}
+The inapplicable text in the controlled test was written for the opposite file. It can echo words specific to that file. A writer can instead copy the right numbers and apply the wrong rule. Of the 48 free-writing pairs, only nine pairs from seven cases received one confirmed pass and one confirmed failure, and all nine passing drafts came from writer A. Single-file overlap preferred the passing draft twice and lost seven times. Subtracting overlap with the opposite file yielded two wins, two ties and five losses. The corresponding tie-adjusted scores are 22.2\% and 33.3\%. This small, selected subset confounds writer identity with the verdict and illustrates why the 83.3\% score on reassigned drafts cannot estimate performance on naturally occurring errors.
+
+\input{sensitivity}

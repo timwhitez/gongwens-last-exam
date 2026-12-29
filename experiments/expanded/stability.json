@@ -1,0 +1,205 @@
+{
+  "cases": 30,
+  "n": 120,
+  "schema": "gle.rank-sensitivity.v1",
+  "systems": {
+    "Carbon": {
+      "a": {
+        "P": 105,
+        "protocol_errors": 0,
+        "rank": 6,
+        "rate": 0.875
+      },
+      "b": {
+        "P": 115,
+        "protocol_errors": 0,
+        "rank": 3,
+        "rate": 0.9583333333333334
+      },
+      "best": 3,
+      "four": {
+        "count": 20,
+        "rank": 5,
+        "rate": 0.6666666666666666
+      },
+      "rank": 6,
+      "worst": 6
+    },
+    "DS41": {
+      "a": {
+        "P": 108,
+        "protocol_errors": 0,
+        "rank": 5,
+        "rate": 0.9
+      },
+      "b": {
+        "P": 113,
+        "protocol_errors": 0,
+        "rank": 6,
+        "rate": 0.9416666666666667
+      },
+      "best": 3,
+      "four": {
+        "count": 20,
+        "rank": 5,
+        "rate": 0.6666666666666666
+      },
+      "rank": 5,
+      "worst": 6
+    },
+    "GPT": {
+      "a": {
+        "P": 119,
+        "protocol_errors": 0,
+        "rank": 1,
+        "rate": 0.9916666666666667
+      },
+      "b": {
+        "P": 120,
+        "protocol_errors": 0,
+        "rank": 1,
+        "rate": 1.0
+      },
+      "best": 1,
+      "four": {
+        "count": 29,
+        "rank": 1,
+        "rate": 0.9666666666666667
+      },
+      "rank": 1,
+      "worst": 2
+    },
+    "Kimi": {
+      "a": {
+        "P": 113,
+        "protocol_errors": 0,
+        "rank": 3,
+        "rate": 0.9416666666666667
+      },
+      "b": {
+        "P": 115,
+        "protocol_errors": 0,
+        "rank": 3,
+        "rate": 0.9583333333333334
+      },
+      "best": 2,
+      "four": {
+        "count": 23,
+        "rank": 3,
+        "rate": 0.7666666666666667
+      },
+      "rank": 3,
+      "worst": 6
+    },
+    "M3": {
+      "a": {
+        "P": 88,
+        "protocol_errors": 0,
+        "rank": 8,
+        "rate": 0.7333333333333333
+      },
+      "b": {
+        "P": 98,
+        "protocol_errors": 0,
+        "rank": 7,
+        "rate": 0.8166666666666667
+      },
+      "best": 7,
+      "four": {
+        "count": 6,
+        "rank": 8,
+        "rate": 0.2
+      },
+      "rank": 8,
+      "worst": 9
+    },
+    "M31": {
+      "a": {
+        "P": 92,
+        "protocol_errors": 0,
+        "rank": 7,
+        "rate": 0.7666666666666667
+      },
+      "b": {
+        "P": 96,
+        "protocol_errors": 0,
+        "rank": 8,
+        "rate": 0.8
+      },
+      "best": 7,
+      "four": {
+        "count": 9,
+        "rank": 7,
+        "rate": 0.3
+      },
+      "rank": 7,
+      "worst": 9
+    },
+    "M31High": {
+      "a": {
+        "P": 63,
+        "protocol_errors": 0,
+        "rank": 9,
+        "rate": 0.525
+      },
+      "b": {
+        "P": 82,
+        "protocol_errors": 0,
+        "rank": 9,
+        "rate": 0.6833333333333333
+      },
+      "best": 7,
+      "four": {
+        "count": 3,
+        "rank": 9,
+        "rate": 0.1
+      },
+      "rank": 9,
+      "worst": 9
+    },
+    "MiniMax": {
+      "a": {
+        "P": 110,
+        "protocol_errors": 0,
+        "rank": 4,
+        "rate": 0.9166666666666666
+      },
+      "b": {
+        "P": 114,
+        "protocol_errors": 1,
+        "rank": 5,
+        "rate": 0.95
+      },
+      "best": 2,
+      "four": {
+        "count": 21,
+        "rank": 4,
+        "rate": 0.7
+      },
+      "rank": 4,
+      "worst": 6
+    },
+    "Neon": {
+      "a": {
+        "P": 117,
+        "protocol_errors": 0,
+        "rank": 2,
+        "rate": 0.975
+      },
+      "b": {
+        "P": 120,
+        "protocol_errors": 0,
+        "rank": 1,
+        "rate": 1.0
+      },
+      "best": 1,
+      "four": {
+        "count": 28,
+        "rank": 2,
+        "rate": 0.9333333333333333
+      },
+      "rank": 2,
+      "worst": 2
+    }
+  }
+}

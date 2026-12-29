@@ -1,0 +1,33 @@
+\subsection{An expanded comparison on the same 30 cases}
+\label{sec:leaderboard}
+We retained the first three writers' drafts and votes. To expand the comparison, we screened 26 candidate configurations on two prompts from one development case. Each had to return both responses and at least one nonblank draft. Seven qualified, sixteen returned neither response and we stopped the other three after more than an hour without a response. Development outputs did not enter the scores. Each qualifying writer received the same 120 revised prompts at the higher output and time limits. The two reviewers assessed one anonymous draft at a time in four additional batches, shuffled separately for each reviewer.
+
+\paragraph{Which configurations are included?}
+After scoring, we excluded the configuration with the fewest joint passes from the reported panel. This choice was not prespecified. We removed all 120 of its drafts and all 240 of its judgments. We also dropped every same-prompt pair involving those drafts. We retained Neon's original judgments from the same mixed batch. The expanded comparison thus adds six profiles from five models to the first round. The exclusion raises the pooled acceptance rate and changes which prompts contribute to lexical comparisons. All pooled results describe only the retained profiles.
+
+\paragraph{Which text did the reviewers see?}
+Every MiniMax M3 draft began with an explicitly marked reasoning passage. We halted both reviews of the affected batch and discarded any preliminary judgments. We removed exactly the marked prefix from those 120 outputs, verified that the 120 DeepSeek drafts in the same batch required no changes and reissued all 240 with fresh identifiers. The writers did not redraft. No other profile required this extraction.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{ranking.pdf}
+\caption{Joint acceptance on the same 120 prompts. Each bar begins at zero. Whiskers show descriptive 95\% intervals from 10,000 draws of whole cases within genre. The last column counts cases in which all four drafts passed. The two MiniMax M3.1 Flash entries represent distinct configurations. Their labels indicate the requested reasoning settings.}
+\label{fig:leaderboard}
+\end{figure}
+
+\paragraph{Comparing documents and complete cases.}
+Five of the eight models came from China. Of 1,080 submissions, 888 received two passes, 74 received two rejections and five failed automatically because the drafts were blank. Reviewers disagreed on 110 drafts. Two more had an uncertain vote and one had an invalid quotation, giving 113 deferrals. Only 159 of 270 profile--case combinations passed all four conditions. Figure~\ref{fig:leaderboard} reports both pass rates and full-case counts. The MiniMax M3.1 Flash profiles labeled max and high passed 84 and 56 drafts and cleared all four conditions in nine and three cases, respectively. Their pass rates differed by 23.3 percentage points [13.3, 33.3]. The profiles differed in more than the requested reasoning setting, so we cannot attribute the gap to reasoning effort alone.
+
+\paragraph{What happened to the blank drafts?}
+Reviewers accepted 105 of Carbon's 120 submissions, and all five failures were blank drafts. All five responses stopped at the length limit, with all 32,768 output tokens attributed to reasoning. We reran just those five prompts with a requested cap of 65,536 and the same timeout. All five returned text, which we left unscored. The recorded limit remained 32,768 for all five, yet three reported output totals exceeded that value, reaching 55,613 tokens. Each total matched the sum of the reasoning and visible tokens. The effective limit remains unclear, and rerunning five selected failures cannot identify a causal effect.
+
+\paragraph{How stable is this order?}
+Sol led Neon by two passes, a difference of 1.7 percentage points [$-1.7$, 5.8]. Hydrogen accepted all 120 Sol drafts and all 120 Neon drafts. Among the five models from China, Kimi had the highest observed count at 111, followed by MiniMax M4 at 108 and DeepSeek at 106. Counting all of Kimi's deferred drafts as failures and every other profile's deferred drafts as passes would place Kimi sixth. Reversing those decisions would tie it for second. These are bounds on how unresolved drafts are handled. They do not measure sampling uncertainty.
+
+\paragraph{Returning to lexical matching.}
+Of 4,320 same-prompt pairs across nine profiles, 503 had one confirmed pass and one failure. These pairs covered 58 prompts in 27 cases. We weighted pairs equally and gave half credit for ties. Single-file overlap favored the passing draft in 384 comparisons (76.3\%). The opposite-file contrast yielded 317 wins and 17 ties (64.7\%). After excluding blanks, 474 eligible pairs remained across 56 prompts in 27 cases. The two scores were 74.9\% and 62.9\%.
+
+Each draft can pair with up to eight other drafts on the same prompt, so the pairs overlap. The high setting of MiniMax M3.1 Flash contributed the failing draft in 208 of 503 comparisons. Omitting each profile in turn yielded single-file scores of 71.7--81.1\% and opposite-file scores of 61.3--66.4\%. Both scores were lowest without that high setting (283 pairs, 37 prompts, 24 cases) and highest without Sol (424 pairs, 58 prompts, 27 cases). The set of prompts changed along with the writers. These ranges describe sensitivity to panel composition.
+
+\paragraph{How to read the chart.}
+Following \href{https://artificialanalysis.ai/models/}{Artificial Analysis}, we distinguish models with downloadable weights from those with closed weights. We also follow \href{https://arena.ai/blog/ranking-method}{Arena} in showing uncertainty alongside scores. We use only our own votes and case-level intervals. The rank is one plus the number of writers with strictly more joint passes. Weight licenses vary, and the advertised release of MiniMax M4 weights was still pending at the time of the trial. Availability determined which systems we could test. With one generation per prompt, different review batches and only 30 cases, these results cannot establish a general ordering or an effect of weight availability.

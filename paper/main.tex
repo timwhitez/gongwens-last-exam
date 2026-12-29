@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,top=22mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor}
+\definecolor{sea}{RGB}{0,89,90}
+\definecolor{deep}{RGB}{22,48,70}
+\usepackage[colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{12pt}
+\setlength{\intextsep}{10pt}
+\widowpenalty=9000
+\clubpenalty=9000
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\title{\vspace{-1.4cm}\textcolor{deep}{\textbf{Gongwen's Last Exam: When Should a Chinese Administrative Draft Change?}}}
+\author{Guangzhe Zhang\\[2pt]\small Independent Researcher}
+\hypersetup{pdfauthor={Guangzhe Zhang},pdftitle={Gongwen's Last Exam: When Should a Chinese Administrative Draft Change?},pdfsubject={A controlled evaluation of Chinese administrative drafting}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\section{Introduction}
+A library is testing tactile labels on book returns. If even one reader chooses the wrong slot and immediately repeats the mistake before receiving instructions, the library must replace the dots on all double-slot cabinets with raised strips. In the original file, one reader repeatedly chooses the wrong slot, but only after instruction, so the library should retain the dots. Moving that error to the initial unaided test would require strips, while changing staff preference alone never changes the decision. A reviewer judging the same notice to retain the dots should reverse the verdict only when the timing of the error changes.
+
+We study this distinction in Chinese administrative drafting, or \emph{gongwen}. The task is to draft a title and body for a named recipient from a self-contained file. A good text must select evidence, connect conditions to their consequences, and convey the sender's authority in clear language. Two formulations may be equally useful even when their paragraph order differs. Two fluent, internally coherent documents may direct incompatible actions.
+
+We ask three questions. Can a grader prefer the applicable document without exploiting artifacts of how incorrect answers were written? How much can lexical matching achieve when it is allowed to see a counterfactual source file? Do generated documents preserve the intended decision across all four evidence conditions, and how consistently do reviewers assess their usefulness?
+
+We introduce a crossed test pairing a decision-relevant fact with a declared irrelevant detail. Each \emph{intact} document is reused in both its applicable and inapplicable settings. Under this balanced comparison, any fixed document-only preference scores exactly at chance. We also test lexical matching, blind single-document review and independently generated drafts. We report the earlier genre-pair study separately from the new study. Neither the title nor a high score establishes expert-level difficulty. The title refers to a final check before acting on a draft. Would this reader do the right thing if just one fact changed?
+
+\section{Related work and scope}
+Chinese administrative writing appears in a municipal funding request in Ziya \cite{ziya}, the generation of notices and minutes in MSGABench \cite{msga}, and exemplar-guided drafting in WPS Office Bench \cite{wps}. WritingBench derives criteria for individual prompts \cite{writing}, and HoWToBench organizes writing features hierarchically \cite{tow}. We ask a narrower question. When two otherwise similar files call for different decisions, can a writer or reviewer distinguish the evidence that matters from the detail that can safely change?
+
+Our six genres draw on the definitions in Article~8 of China's regulations on official documents. Article~15(4) bars embedding requests for approval in reports to a superior \cite{reg}. Guidance on limiting unnecessary reporting requirements motivates a separate check for invented duties \cite{burden}. We use analogous forms in fictional public institutions and assess neither legal validity nor formal issuance. Typography, retrieval and open-ended policy design also fall outside the task.
+
+CheckList distinguishes invariance from directional expectations \cite{checklist}. Contrast sets probe local changes \cite{check}, and Winoground tests whether all matches in a group are correct \cite{wino}. We vary decisive and incidental facts separately and test complete documents across the resulting conditions. Humanity's Last Exam uses closed-ended questions \cite{hle}. Here several drafts can convey the same decision. Following the audit in Benchmarks' Last Exam \cite[Table~2]{ble}, we check the alignment of instructions, evidence and grading, and retain records of defects and repairs. LiveBench refreshes questions to limit contamination \cite{live}. We set aside cases for future testing, which cannot establish that a model has never encountered them.
+
+IFEval checks verifiable instructions \cite{ifle}, while CFBench uses a model to judge a checklist of prioritized requirements \cite{cf}. Reading questions can test which facts survive a rewrite \cite{qeval,reader}, and checking individual assertions targets unsupported additions \cite{fact}. The choice of how to split a claim can affect a score \cite{decomp}. Direct assessment of missing information provides a useful comparison \cite{recall}. Model judgments can depend on response order \cite{mt,pos} and rubric design \cite{premise}. We report judgments before reconciliation and identify the drafts eligible for style comparison.
+
+\section{Two collections, two different estimands}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Collection & Development & Audit & Reserve & Cases & Prompts\\
+\midrule
+I. Genre by decision & 6 & 12 & 6 & 24 & 96\\
+II. Decision by nuisance & 6 & 30 & 12 & 48 & 192\\
+\midrule
+Total & 12 & 42 & 18 & 72 & 288\\
+\bottomrule
+\end{tabular}
+\caption{Split columns count cases. Each case contributes four prompts. None of the writing or grading experiments uses the 72 reserve prompts. Revisions of earlier prompts are counted once.}
+\label{tab:data}
+\end{table}
+
+\paragraph{Collection I.}
+Three authoring contexts each produced eight cases for a fixed pair of genres, namely notice and meeting minutes, request for approval and report, or superior's reply and correspondence across non-subordinate institutions. Each case crossed two evidence states with the two commissions. An earlier evaluation used 48 audit prompts from 12 cases. A later edit pass changed the wording of 76 of 96 prompts. We retain the experimental snapshot, an explicit control repair and the edited candidate separately. Appendix~\ref{app:legacy} summarizes this study and its motivating failure.
+
+\paragraph{Collection II.}
+Six new authoring contexts each constructed eight cases, spanning all six genres in each context. Domains include public culture, government services, public space, education, agricultural services and technical administration. A case has a commissioning brief and numbered records. Authors supply two variants for one decisive record and two variants for a separate record that should leave the requested content unchanged. The generator expands their Cartesian product under the same commission. Each case fixes one genre, varies two facts independently and provides two intended formulations per decision with different internal ordering. Templates, answer keys and exemplars originate in the same authoring process, so shared conventions remain possible.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.20\linewidth}p{.35\linewidth}p{.35\linewidth}@{}}
+\toprule
+Library example & Employees favor dots & Employees favor strips\\
+\midrule
+Error after help & Keep dots in place & Keep dots in place\\
+Error before help & Remove dots, fit strips & Remove dots, fit strips\\
+\bottomrule
+\end{tabular}
+\caption{English gloss of audit case k3. The reproducible error counts only during unaided use. Only double-slot cabinets are affected, and the later test protocol stays fixed. The assignment of bits to outcomes varies by case. Appendix~\ref{app:example} gives the Chinese original.}
+\label{tab:grid}
+\end{table}
+
+Each key specifies five reader questions, intended meanings, source pointers, and two relations such as whether an exception qualifies the correct action. Four questions are mandatory. Two of these change with the decisive record and two remain fixed. One changing mandatory question is the \emph{pivot}, the decision that must have mutually exclusive answers. A secondary omission reduces coverage. An explicit falsehood on a secondary point can still mislead. No fixed section order is prescribed.
+
+These rules describe the original study. The operational revision defines a separate strict endpoint and a direct review procedure. Section~\ref{sec:live} uses the latter. We balanced the new split by genre and authoring block before computing measurements. Within each genre there is one development case, alongside five audit and two reserve cases. Each block contributes one, five and two respectively. All variants remain in the same split. Block and domain are confounded. A local design note records the initial analysis plan. It has no independent timestamp. We label follow-up analyses separately.
+\input{quality}
+
+\section{Removing document-only shortcuts}
+\subsection{An intact-document test}
+For each case let $x_{dn}$ denote the file with decisive value $d\in\{0,1\}$ and nuisance value $n\in\{0,1\}$. Let $y_d^s$ denote the complete draft intended for decision $d$ in wording $s\in\{0,1\}$. For a given pair of styles $(i,j)$ the candidates are always $y_0^i$ and $y_1^j$. Each candidate is appropriate for two of four files. We compare them under all four style pairs, yielding 16 comparisons per case and 480 per method in the new audit. The generation task never shows alternatives to the writer.
+
+For a scorer $S$ define the margin and tie-adjusted preference
+\[
+ m_{dn}^{ij}= S(x_{dn},y_0^i)-S(x_{dn},y_1^j), \qquad
+ q_{dn}^{ij}=h\big((-1)^d m_{dn}^{ij}\big),
+\]
+where $h(z)$ is 1 above $10^{-10}$, 0 below $-10^{-10}$, and $1/2$ otherwise. We report $Q$, the mean of $q$, and $G$, the fraction of case--style pairs in which all four preferences are strictly correct. We also report tie counts and the rate at which a three-way preference (first, tied, second) switches when only $n$ changes. Invariance alone is trivial for a constant scorer.
+
+\paragraph{A built-in negative control.}
+If the score cannot access $d$ through the file, a key, a task identifier, metadata or memory, and the two candidate positions are fixed, its deterministic margin for the two values of $d$ is the same. Since $h(z)+h(-z)=1$, the mean preference is exactly $1/2$ and strict group success is zero. This holds even for a method that knows $n$ or prefers the longer text. With a stochastic scorer independent of $d$, the conclusion for mean preference holds in expectation. A free writer is not restricted to two choices. The bound concerns balanced ranking, not a chance score for writing.
+
+\subsection{What extra information buys}
+We normalize strings with NFKC, lowercase and keep alphanumeric characters. $F(x,y)$ is multiset F1 on adjacent character pairs. For file overlap we concatenate the material records, excluding numbering and instructions. We also test document length, commission overlap, and multiset F1 on Arabic digit strings including decimals (computed on the unnormalized input). Empty--empty comparisons score zero. A privileged diagnostic receives the index of the decisive record and uses only that record. A second receives the matched opposite file:
+\[
+ S_{\Delta}(x_{dn},y)=F(x_{dn},y)-F(x_{1-d,n},y).
+\]
+It is given no assignment of drafts to decisions. Nevertheless, this is a different information regime from scoring a single file. As a placebo we subtract overlap with $x_{d,1-n}$ instead.
+
+For fixed $i,j,n$, the two directional margins of $S_{\Delta}$ are negatives of one another. Equivalently, it selects the one-to-one assignment of two drafts to two files with greater total lexical similarity. A correct match on one side forces a correct match on the other, apart from ties. This coupling helps explain why group success may rise even without any explicit interpretation of rules. It forbids treating the two directions as independent trials.
+
+\paragraph{Reference wording diagnostic.}
+We hold a positive rewrite $y_d^{1-s}$ fixed and treat $y_d^s$ as the reference. The inapplicable competitor is either $y_{1-d}^{s}$, which shares the reference's wording pattern, or $y_{1-d}^{1-s}$, which shares the rewrite's pattern. We vary $s$ in both directions. This contrast uses intact, coherent wrong decisions. Neither wrong candidate is produced by corrupting a correct sentence. Within a decision the wording, length and organization can all differ. The two nuisance settings give the same reference comparison and contribute no additional independent information.
+
+\paragraph{Statistical unit.}
+We average within case, then across the balanced cases. For the new collection we resample whole cases with replacement within each genre, preserving sample sizes and paired differences (10,000 draws, seed 43817). We use empirical percentiles as descriptive 95\% intervals and report a leave-one-domain-out diagnostic. Repeated drafts, styles and votes do not increase the number of cases \cite{miller}. Even a zero-width empirical interval can result from a small ceiling sample. The intervals do not capture annotator, prompt or model-selection uncertainty.
+\input{results}
+\input{diagnostics}
+\input{trial}
+\input{expansion}
+\input{discussion}
+\input{appendix}
+\clearpage
+\section{A complete example in Chinese}
+\label{app:example}
+In the original k3 file below, the reader made the error after instruction. The library should keep the dots. Substituting record [4] alone moves the error to unaided use and calls for strips. Substituting [6] alone changes only the staff preference. The commission and the other five records stay fixed in each comparison. Section numbers and color are editorial aids.
+\par\medskip
+\noindent\includegraphics[width=\linewidth]{example.pdf}
+\clearpage
+\input{references}
+\end{document}

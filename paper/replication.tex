@@ -1,0 +1,21 @@
+\subsection{A second family of blind reviewers}
+\label{sec:agency}
+On 29 December 2026 we assigned the original external packets to \texttt{gemini-4-carbon-high} (A packets) and \texttt{gemini-4-neon-high} (B packets). We used eight fresh contexts (four per reviewer). Each received one set of instructions and a shuffled batch of 30 triples (code, file and draft), one per case. No keys, maps, prior judgments or reserve items were supplied. Instructions prohibited tools and outside material. We could not independently verify sampling settings, token use, tool use or whether the reviewers could access prior information. Every response returned all 30 requested judgments and explanations, and no vote was repaired, replaced or adjudicated.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reviewer & Accept applicable & Reject opposite & Defer & All four correct\\
+\midrule
+Carbon &60/60 &60/60 &0/120 &30/30\\
+Neon &60/60 &60/60 &0/120 &30/30\\
+\bottomrule
+\end{tabular}
+\caption{Key-blind review of a fixed script under four evidence conditions. Correctness here means agreement with the construction label. Both reviewers assessed the same 120 inputs, drawn from 30 cases.}
+\label{tab:replication}
+\end{table}
+
+The two reviewers agreed on all 120 verdicts ($\kappa=1$), so every stratified case resample yields perfect agreement. That ceiling cannot rule out a shared error. In case order, the packet generator cycled through the four decision--wording combinations, drawing 16 scripts from decision zero and 14 from decision one. Within each case, the same text appeared twice where it should pass and twice where it should fail, leaving the other three candidate scripts per case untested by this panel.
+
+Only five scripts, covering 20 observations, coincide exactly with those tested in the original blind study. On that subset, the original reviewer matched 18 labels, whereas Carbon and Neon each matched all 20, including the two disputed positives in n1 and n2. The earlier objections regarding missing details remain plausible. These results support a narrow conclusion about whether the intended decision is recoverable in constructed contrasts. They do not establish script completeness, a ranking of the reviewers or agreement with a professional editor.

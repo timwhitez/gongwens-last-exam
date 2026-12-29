@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when you use these materials."
+title: "Gongwen's Last Exam"
+authors:
+  - family-names: Zhang
+    given-names: Guangzhe
+repository-code: "https://github.com/timwhitez/gongwens-last-exam"
+preferred-citation:
+  type: unpublished
+  title: "Gongwen's Last Exam: When Should a Chinese Administrative Draft Change?"
+  authors:
+    - family-names: Zhang
+      given-names: Guangzhe
+  year: 2026
+  url: "https://github.com/timwhitez/gongwens-last-exam/blob/main/paper/main.pdf"

@@ -1,0 +1,35 @@
+
+\section{Controlled results}
+\begin{table}[ht]
+\small\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Scoring input & $Q$ (\%) & 95\% interval & $G$ (\%) & Ties & Switch (\%)\\
+\midrule
+Draft length &50.0 & [50.0, 50.0]&0.0&24&0.0\\
+Commission &50.0 & [50.0, 50.0]&0.0&16&0.0\\
+Material numbers &51.7 & [50.0, 54.2]&2.5&368&0.0\\
+Material text &55.8 & [52.5, 59.8]&10.8&2&0.4\\
+\midrule
+Decisive record identified &66.0 & [59.4, 72.5]&35.8&10&0.0\\
+Paired files, reverse $d$ &83.3 & [77.5, 89.2]&79.2&40&0.0\\
+Paired files, reverse $n$ &50.0 & [50.0, 50.0]&0.0&172&64.2\\
+\bottomrule
+\end{tabular}
+\caption{Preference for the applicable complete document. Each method uses 480 comparisons, 120 case--style groups and 240 nuisance contrasts in 30 cases. Ties are counts. The last three methods have additional information.}
+\label{tab:overlap}
+\end{table}
+
+\paragraph{Paired access changes what is measured.}
+Text overlap with the complete file wins 267 comparisons, ties 2 and loses 211. With access to the matched file for the other decision, the counts become 380, 40 and 60. The paired improvement is 27.5 percentage points (95\% interval 22.3 to 32.9). Removing any one authoring block leaves a gain of 25.0 to 29.5 points. The paired effect varies by case (Figure~\ref{fig:cases}). Identifying the decisive record alone also improves mean preference (Table~\ref{tab:overlap}). Differencing against the opposite nuisance file cannot increase the mean score in this design. With $d$ fixed, swapping $n$ negates the margin while leaving the correct answer unchanged, so the placebo mean stays fixed at chance. Every non-tied preference reverses, making the observed switch rate equal to one minus the observed tie fraction ($1-172/480$). By contrast, the observed absence of switches in the decisive-file comparison is empirical.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{cases.pdf}
+\caption{Each vertical segment joins two results for one audit case in the same case order across panels. Panel A compares overlap using one file against overlap that also uses the opposite decision's file. Panel B compares overlap with a reference when the inapplicable draft follows one or the other wording pattern. Coincident markers indicate no change.}
+\label{fig:cases}
+\end{figure}
+
+\paragraph{When a reference hurts.}
+When the wrong draft follows the reference's wording, the valid alternative never wins. When the wrong draft instead follows the valid alternative's wording, the valid alternative scores 90.8\% (95\% interval 85.8 to 95.8), reflecting 108 wins, two ties and ten losses across 120 distinct comparisons repeated identically across the nuisance variable. Applying the same diagnostic to the separate frozen 12-case audit from Collection I yields 0.0\% and 97.4\% across 96 comparisons per condition (93 wins, one tie and two losses in the second condition). These comparisons differ from the earlier sentence-edit checks in Appendix~\ref{app:legacy}. The unit-by-unit drafting procedure shares wording across decisions by design. This is a stress test for single-reference grading, not a prevalence estimate for natural errors.
+\input{panel}

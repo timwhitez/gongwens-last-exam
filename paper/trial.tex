@@ -1,0 +1,38 @@
+\section{New writing trial on the revised prompts}
+\label{sec:live}
+\subsection{First round with three writers}
+On 29 December 2026 we tested GPT-6.2 Sol (high), Kimi K3.1 Pro and MiniMax M4. Each produced one draft for each of the 120 revised audit prompts in version 2.1-rc1. The 30 cases are the same as in the controlled audit. The commissions now specify how to handle dates and signature blocks, among other clarifications (Appendix~\ref{app:trail}). We piloted the procedure on two development cases and excluded them from the analysis. No reserve prompt entered the trial. During this pilot, two configurations of DeepSeek V4.1 Flash and one of Claude Opus 5.6 each timed out on all eight development prompts. None received a score in this round.
+
+\paragraph{What each model saw.}
+We used a fresh context without tools for every draft and review. A writer received one commission with its records. We independently shuffled the 360 drafts for two reviewers, GPT-6.2 Astra (medium) and Gemini 4 Hydrogen. Each reviewer saw the original prompt, one anonymous draft and the same review instructions. One writer and one reviewer belong to the GPT family and may share preferences even in separate contexts. Reviewers received no answer key, comparison draft, writer identifier or previous vote. For each draft and review, we requested up to 32,768 output tokens and a time limit of 1,500 seconds. The output budget can include reasoning tokens. We set no separate reasoning limit and left all other sampling settings unchanged. We checked that each response matched its assigned prompt and model profile. These checks cannot establish equal computational budgets or fixed model versions.
+
+\paragraph{What constitutes a pass.}
+Reviewers judged whether the recipient could understand and act on the draft as commissioned. They checked decisions, conditions, authority, omissions and unsupported additions. Each rejection required an exact excerpt from the draft, including a related passage when an omission was alleged. A mechanical match confirms the presence of the passage. Whether it supports the objection remains a matter of judgment. Two passing votes confirm a pass, and two rejections confirm a failure even when the reasons differ. Disagreement, uncertainty or a malformed response defers the decision. A blank draft always fails. This is a direct judgment of the whole document. The earlier 12-case study used paired drafts and a checklist with access to intended answers, so differences between the studies cannot be attributed to the writers alone.
+
+\paragraph{Why increase the output budget?}
+We changed the protocol after MiniMax returned 12 blank drafts in 120 attempts during an initial run at 8,192 output tokens and 480 seconds. All 12 exhausted the output allowance, with 8,191 or 8,192 tokens attributed to reasoning. Five more MiniMax responses hit the token limit with some text. Kimi did not hit that limit on any of the 120 prompts. We reran both writers on the entire set at the higher allowance and used it for Sol from the start. Only the higher-budget audit drafts entered the formal review.
+
+All 12 prompts that had returned blank MiniMax drafts yielded text on the rerun, and only six of those 12 exceeded 8,192 tokens. Across MiniMax's 120 outputs, 15 exceeded the former ceiling and none reached the new one, with the longest using 12,580 tokens. One Kimi request finished in 504 seconds with 8,091 output tokens, showing that time and token ceilings constrain different requests. Because both the timeout and the sampled drafts changed, this comparison cannot isolate the effect of a larger token allowance.
+
+All 360 first-round submissions contained text. Median lengths in Unicode code points, including whitespace, were 548.5 for Sol, 785.5 for Kimi and 783 for MiniMax. The corresponding median reported reasoning counts were 156.5, 3,298 and 4,577.5 tokens. Differences in tokenization and accounting preclude an efficiency comparison.
+
+\input{writer_table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{case_grid.pdf}
+\caption{Each column represents one case. For each writer, the rows cross two versions of the decisive fact ($d$) with two versions of an incidental fact ($n$). The codes refer to versions within a case. A cross marks a failure and a dot marks a deferred decision.}
+\label{fig:caseslive}
+\end{figure}
+
+\paragraph{How much did the reviewers agree?}
+Table~\ref{tab:actual} reports separate counts for Astra (A) and Hydrogen (B). Of 720 replies, one rejection of a MiniMax draft quoted a passage that did not match the draft exactly. We retained the response and deferred the judgment. The reviewers agreed on 344 of the 359 valid pairs, accepting 338 drafts and rejecting six. The other 15 pairs split between acceptance and rejection. Agreement was high partly because rejections were rare. For Sol, Hydrogen passed every draft, so observed agreement equaled chance agreement under the empirical marginals ($\kappa=0$). For Kimi and MiniMax, $\kappa$ was 0.47 and 0.40, respectively. No human labels establish which reviewer was right.
+
+\paragraph{Agreement on the outcome can hide different reasons.}
+In h6, the local history office requests a check of a broadcast log. The broadcaster need not provide a recording or a copy of the log. A Kimi draft instead said that the history office itself need not provide them. Both reviewers identified this reversal of responsibility. In j5, both reviewers rejected the same MiniMax notice for different reasons. One objected to mentioning a training simulator, and the other objected to omitting the issuing body's full name. Figure~\ref{fig:caseslive} locates such judgments within each case. A case can fall short of four confirmed passes because of a drafting error, reviewer disagreement or an invalid vote.
+
+\paragraph{Comparisons on matched cases.}
+The confirmed pass fraction was 6.7 percentage points higher for Sol than for Kimi [2.5, 11.7] and 9.2 points higher than for MiniMax [4.2, 15.0]. Kimi exceeded MiniMax by 2.5 points [$-3.3$, 8.3]. These descriptive intervals use the same 10,000 stratified case draws for all writers, without a multiple-comparison correction. Resolving all deferrals in either direction permits a Kimi minus MiniMax difference between $-5.0$ and $+7.5$ points on these files. The three writers had 29, 23 and 21 confirmed four-pass cases, respectively. High acceptance on individual drafts thus coexists with less consistent performance across all four conditions.
+
+\paragraph{A second check on lexical matching.}
+Across 120 prompts, the three writer pairs per prompt yielded 360 comparisons. Only ten pairs from six prompts in five cases had one confirmed pass and one confirmed failure. A draft can appear in two pairs. Both single-file bigram overlap and the opposite-file contrast favored the passing draft in three comparisons and the failing draft in seven, with no ties. Weighting the five contributing cases equally yields mean preferences of 25\% for single-file overlap and 35\% for the opposite-file contrast. Sol supplied six of the ten passing drafts. Selection on agreement and the small number of distinct cases limit this diagnostic. The advantage seen with reassigned documents again did not carry over to these same-file comparisons.
